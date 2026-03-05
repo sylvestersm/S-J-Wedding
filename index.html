@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Willi & Hanni</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #d4af37; /* Gold */
+            --dark: #2c2c2c;
+            --light: #fdfaf6;
+            --accent: #8e735b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .cursive { font-family: 'Great Vibes', cursive; color: var(--primary); font-size: 3rem; }
+
+        /* --- COVER OVERLAY --- */
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .cover-box { text-align: center; color: white; padding: 20px; }
+        .cover-box h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        
+        .btn-open {
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .btn-open:hover { transform: scale(1.05); background: #b8962d; }
+
+        /* --- MAIN CONTENT --- */
+        #main-invitation { display: none; opacity: 0; transition: opacity 1s; }
+
+        section { padding: 80px 20px; text-align: center; max-width: 1200px; margin: 0 auto; }
+
+        /* Hero Section */
+        .hero { 
+            height: 100vh; 
+            display: flex; flex-direction: column; justify-content: center;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), 
+                        url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        /* Couple Section */
+        .couple-flex { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; margin-top: 50px; }
+        .person { flex: 1; min-width: 300px; padding: 20px; }
+        .img-frame {
+            width: 200px; height: 200px; border-radius: 50%; border: 5px solid var(--primary);
+            margin: 0 auto 20px; overflow: hidden;
+        }
+        .img-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Event Cards */
+        .event-card {
+            background: white; padding: 40px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin: 20px auto;
+            max-width: 500px; border-top: 5px solid var(--primary);
+        }
+
+        /* Music Toggle */
+        #music-control {
+            position: fixed; bottom: 20px; right: 20px;
+            z-index: 1000; background: var(--primary);
+            color: white; width: 50px; height: 50px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        .btn-rsvp {
+            display: inline-block; padding: 12px 30px; background: #25d366;
+            color: white; text-decoration: none; border-radius: 5px; margin-top: 20px;
+        }
+
+        footer { padding: 40px; background: var(--dark); color: white; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <audio id="myAudio" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-music"></i>
+    </div>
+
+    <div id="cover">
+        <div class="cover-box">
+            <p style="letter-spacing: 3px; text-transform: uppercase;">The Wedding of</p>
+            <h1>Willi & Hanni</h1>
+            <p>Dear Valued Guest,</p>
+            <button class="btn-open" onclick="openInvitation()">
+                <i class="fas fa-envelope-open"></i> Open Invitation
+            </button>
+        </div>
+    </div>
+
+    <div id="main-invitation">
+        
+        <section class="hero">
+            <h2 data-aos="fade-up">The Wedding of</h2>
+            <h1 class="cursive" data-aos="zoom-in" data-aos-delay="300">Willi & Hanni</h1>
+            <p data-aos="fade-up" data-aos-delay="500">Sunday, 05 March 2026</p>
+        </section>
+
+        <hr style="width: 50%; margin: 0 auto; opacity: 0.2;">
+
+        <section id="couple">
+            <h2 data-aos="fade-up">Groom & Bride</h2>
+            <div class="couple-flex">
+                <div class="person" data-aos="fade-right">
+                    <div class="img-frame">
+                        <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=400&q=80" alt="Groom">
+                    </div>
+                    <h3>Willi Pratama</h3>
+                    <p>Son of Mr. Doe & Mrs. Doe</p>
+                </div>
+                <div class="cursive" style="font-size: 4rem;">&</div>
+                <div class="person" data-aos="fade-left">
+                    <div class="img-frame">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Bride">
+                    </div>
+                    <h3>Hanni Wijaya</h3>
+                    <p>Daughter of Mr. Smith & Mrs. Smith</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="background-color: #f4eee8;">
+            <h2 data-aos="fade-up">Save The Date</h2>
+            <div class="event-card" data-aos="zoom-in">
+                <i class="fas fa-church fa-2x" style="color: var(--primary);"></i>
+                <h3 style="margin: 15px 0;">The Wedding Ceremony</h3>
+                <p>09:00 AM - 11:00 AM</p>
+                <p>St. Michael's Cathedral</p>
+                <p>123 Wedding Ave, Jakarta</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-open" style="text-decoration: none; display: inline-block;">Google Maps</a>
+            </div>
+
+            <div class="event-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-glass-cheers fa-2x" style="color: var(--primary);"></i>
+                <h3 style="margin: 15px 0;">The Reception</h3>
+                <p>12:00 PM - 03:00 PM</p>
+                <p>Grand Ballroom, Hotel Mulia</p>
+            </div>
+        </section>
+
+        <section>
+            <h2 data-aos="fade-up">Will you come?</h2>
+            <p>Please kindly confirm your attendance.</p>
+            <a href="https://wa.me/62812345678?text=Hello%20Willi%20and%20Hanni!%20I%20will%20be%20attending%20your%20wedding." 
+               class="btn-rsvp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Confirm via WhatsApp
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Willi & Hanni. Made with Love.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        const audio = document.getElementById("myAudio");
+        const musicIcon = document.getElementById("music-icon");
+
+        function openInvitation() {
+            // Slide the cover up
+            document.getElementById('cover').style.transform = 'translateY(-100%)';
+            
+            // Show content
+            const main = document.getElementById('main-invitation');
+            main.style.display = 'block';
+            setTimeout(() => { main.style.opacity = '1'; }, 100);
+
+            // Start Music
+            audio.play();
+
+            // Initialize Animations
+            AOS.init({ duration: 1000, once: true });
+
+            // Hide scrollbar on cover, show on open
+            document.body.style.overflowY = 'auto';
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.classList.replace('fa-play', 'fa-music');
+            } else {
+                audio.pause();
+                musicIcon.classList.replace('fa-music', 'fa-play');
+            }
+        }
+
+        // Prevent scrolling on cover
+        document.body.style.overflow = 'hidden';
+    </script>
+</body>
+</html>
